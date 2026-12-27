@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life map</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Life map"><link rel="apple-touch-icon" href="data:image/png;base64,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Tag1iiFI9Q1mX3jTO9RDLTaEqI5l28jc5hdX2t9cT7YJBBuAobiw42D+p++xrN58siAAnM6Lqe3J7zyuL58b2dZkhMiLA8VJBMX5l3cV3vyIHY9SFkAVSsQfQkvF2YKY1GJ/45FgbnMsDBDkqYvVmU8W5J+RA6WMVYuS/+KL5O84irYy0BziwOistDxzKf83u93D5yAl2VbgcjmRRCoVU7SuxzmHUra5bun1c5vXf754HsrIfDJMgyw9OLFrIg/NV6FizjuQSps/zf6ttcbaO0YvHnmaRBw+xWfqHT5X2L7fO3KOh3KjR+D4I45xf06QXmN4kh0PSomp7cbKhdbj9916bnPE73woW3j7oLvnhDx3xbedh6GBRDGBO/aONNIwBQfwWIa2eIa5cYW5bhm0omFr9EatN6SpxAGMfbjqYr/70Rn3o9Py3BVO5yElGMGqVS5uxfNdZQxddKS0xTOM+xYaKxcE5zn66flbltOIejzpHuzx9p12j57na8NccINf+ScT+JfxrT81QQlTTOsw7plv3L9YWzJj/KWahGYTh4/fjhQftLo6rC72y+5edjzZ3Qcpg3nOloSYNZlStja3S5vVSS326NcnIosR/HakmMvngqs+vSYvXFFXhnkgo3oHoAu/ftLmdsE2tdmd2szJYvqkIEK/6moqWfg0pzh8ri+zW+PP+oZZOnW9KCfweQXUeyq1ijSzOEYYmeBFcXpipFkJrG2ovKriFrfz78W+/cTo7UYioarernHcFuKIqQ3RTc/FNJxYHDElicURU5JYHDElicURU5JYHDElicURU5JYHDElicURU5JYHDElicURU5JYHDElicURU5JYHDElicURU5JYHDElicURU5JYHDElicURU5JYHDElicURU5JYHDElicURU5JYHDEl+f8J64u1wLTGJgAAAABJRU5ErkJggg==">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151d);--ink:light-dark(#15181f,#eef1f6);--soft:light-dark(#5a6070,#a5adbd);--rule:light-dark(#d9dce3,#303745);--sign:light-dark(#1967d2,#174ea6);--now:light-dark(#d93025,#f28b82);--alt:light-dark(#f1f2f5,#181e29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3vw,40px) max(16px,calc((100% - 1180px)/2))}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800;text-wrap:balance}h2{font-size:26px}h3{font-size:20px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:6px}
+button{cursor:pointer;border:1px solid var(--rule);background:var(--bg);padding:0 14px;font-weight:600}
+input,select{border:1px solid var(--rule);background:var(--bg);padding:0 10px;width:100%}
+:focus-visible{outline:3px solid #fbbc04;outline-offset:2px}
+.soft{color:var(--soft)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+textarea{font:inherit;color:inherit;border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:8px 10px;width:100%;resize:vertical}
+</style></head><body>
+
+<style>
+#top{background:var(--sign);color:#fff;padding-block:22px 16px}
+#top h1{font-size:clamp(30px,5vw,42px)}
+#top form{margin-top:10px;display:grid;gap:10px}
+#top label,#top legend{font-size:14px;font-weight:600;display:block;margin-bottom:4px;padding:0}
+#top input:not([type=radio]),#top select,#top textarea{background:#fff;color:#15181f;border:0;color-scheme:light}
+#what{font-size:19px;min-height:52px}.quick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:820px}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0!important;position:relative;display:flex!important;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 11px!important;border-radius:22px;border:1px solid #ffffff66;cursor:pointer;font-size:15px!important}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;min-height:0;margin:0;cursor:pointer}
+.chips i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #fff}
+.chips label:has(:checked){background:#fff;color:#15181f}.chips label:has(:focus-visible){outline:3px solid #fbbc04;outline-offset:2px}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center;gap:6px;width:max-content}summary::before{content:"+";font-size:20px;line-height:1}[open]>summary::before{content:"–"}
+.opts{display:grid;gap:14px;padding:6px 0 8px}.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#save{background:#fbbc04;color:#15181f;border:0;padding:0 24px}#save:disabled{opacity:.55;cursor:default}
+#cancel{background:none;color:#fff;border-color:#ffffff88}#msg{margin:0;font-size:15px;min-height:24px}
+</style>
+<header class="band" id="top">
+ <h1>Life map</h1>
+ <form id="form" autocomplete="off">
+  <label for="what" id="whatl" style="margin:0">What’s on your mind?</label>
+  <div class="quick"><input id="what" maxlength="120" required placeholder="Finding a bigger apartment"><button id="save" disabled>Add</button></div>
+  <details id="more"><summary>Branch, size, notes</summary><div class="opts">
+   <fieldset><legend>Branch</legend><div class="chips" id="lanes"></div></fieldset>
+   <div class="more">
+    <div><label for="st">I’m</label><select id="st"><option value="think">Thinking about it</option><option value="deal">Dealing with it</option><option value="wait">Waiting on it</option></select></div>
+    <div><label for="w">Room it takes up</label><select id="w"><option value="1">A little</option><option value="2" selected>Some</option><option value="3">A lot</option></select></div>
+    <div><label for="src">Came from</label><select id="src"></select></div>
+    <div><label for="u">Sits under</label><select id="u"></select></div>
+   </div>
+   <div><label for="note">Notes</label><textarea id="note" rows="2" maxlength="4000" placeholder="Optional"></textarea></div>
+  </div></details>
+  <div class="acts"><button type="button" id="cancel" hidden>Cancel</button><p id="msg" role="status">Opening your map…</p></div>
+ </form>
+</header>
+
+<style>
+#bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#tools{display:flex;flex-wrap:wrap;gap:8px}#q{width:190px}
+#tools .f{display:flex;align-items:center;gap:8px}#tools .f[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.f i{width:16px;height:16px;border-radius:50%;border:3px solid #1a73e8}.f .deal{background:#1a73e8}.f .think{background:color-mix(in srgb,#1a73e8 25%,var(--bg));border-width:2px}.f .wait{border-style:dotted;background:var(--bg)}
+#demo{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:#fbbc04;color:#15181f;padding-block:8px}#demo p{margin:0}#demo button{background:#fff;color:#15181f;border:0}
+#mw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:14px}
+#mm{position:relative;overflow:hidden;border-radius:14px;background:var(--alt);aspect-ratio:1;width:100%;max-width:max(320px,82vh);justify-self:center;align-self:start;touch-action:pan-y}
+#mm{overflow:clip}#mm.in{touch-action:none;cursor:move}#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#zoom{position:absolute;z-index:3;right:8px;bottom:8px;display:flex;gap:4px}#zoom button{min-width:32px;min-height:32px;padding:0 8px;font-size:13px;box-shadow:0 2px 8px #0003}
+#ln{position:absolute;inset:0;width:100%;height:100%}#ln line{stroke:var(--soft);transition:opacity .2s}
+#ln .hub{stroke-width:2;opacity:.45}#ln .bit{stroke:var(--c);stroke-width:3;opacity:.8}#ln .topic{stroke:var(--c);stroke-width:3;opacity:.55;stroke-dasharray:1 7;stroke-linecap:round}#ln .mine{stroke:var(--ink);stroke-width:4}
+.nb{position:absolute;left:0;top:0;border-radius:50%;padding:4px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.14;font-size:14px;font-weight:600;border:4px solid var(--c);background:var(--c);color:var(--t);user-select:none;-webkit-user-select:none;transition:opacity .2s}
+.nb.think{background:color-mix(in srgb,var(--c) 22%,var(--bg));border-width:2px;color:var(--ink)}.nb.wait{background:var(--bg);border-style:dotted;color:var(--ink)}
+.nb.app{background:var(--bg);color:var(--ink);font-size:13px;border-width:3px;border-style:solid}
+.nb.w3{font-size:17px}.nb.leaf{touch-action:none;cursor:grab}.nb.leaf:active{cursor:grabbing}
+.nb.area{background:var(--alt);border:0;color:var(--ink);font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}.nb.area::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);margin-bottom:4px}
+.nb span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;max-width:100%;overflow-wrap:break-word}.nb.app span{-webkit-line-clamp:2}.nb.app{line-height:1.12;padding:3px}
+.nb small{font-size:13px;font-weight:400;color:var(--soft);white-space:nowrap}
+.nb.sel{outline:4px solid #fbbc04;outline-offset:2px}.nb.drop{outline:5px dashed var(--ink);outline-offset:3px}
+.dim{opacity:.2!important}
+#mid{border:0;background:none;padding:0;border-radius:0;cursor:pointer}
+#void{position:absolute;inset:auto 16px 24px;text-align:center}#void p{margin:0 auto 12px;max-width:46ch}
+#side p{margin:6px 0;overflow-wrap:anywhere;white-space:pre-line}#side h3{overflow-wrap:anywhere}#side h4{margin:18px 0 6px;font-size:16px}
+#side ul{list-style:none;padding:0;margin:0 0 12px}#side li{border-top:1px solid var(--rule);padding:4px 0;display:flex;gap:8px;align-items:center}
+#side li button{flex:1;text-align:left;border:0;background:none;padding:4px 0;line-height:1.3}#side li button.un{flex:none;font-size:14px;color:var(--now)}
+#side li small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.seg button{padding:0 4px;font-size:15px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#side form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.bad{color:var(--now)!important}
+#toast{width:max-content;max-width:calc(100% - 24px)}#toast button{flex:none}
+#pop{position:absolute;z-index:4;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:6px;box-shadow:0 6px 22px #0004;max-width:calc(100% - 16px)}#pop p{margin:4px 8px 8px;font-size:15px}#pop div{display:flex;gap:6px}#pop button{padding:0 12px;border:0;background:var(--alt);font-size:15px}
+#mm.arc{background:light-dark(#e3e5ea,#0b0e14)}#mm.arc .area{background:light-dark(#e3e5ea,#0b0e14)}
+#tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);padding:8px max(16px,calc((100% - 1180px)/2)) 0}#tabs button{border:0;border-bottom:4px solid transparent;border-radius:0;background:none;color:var(--soft);min-height:48px}#tabs [aria-selected=true]{color:var(--ink);border-color:#1a73e8}
+@media(max-width:860px){#mw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#tools{width:100%}#q{width:100%}}
+</style>
+<main>
+<nav id="tabs" role="tablist" aria-label="Maps"><button role="tab" id="t-map" data-view="map" aria-selected="true">My map</button><button role="tab" id="t-pending" data-view="pending" aria-selected="false">Pending</button><button role="tab" id="t-archive" data-view="archive" aria-selected="false">Archive</button></nav>
+<div class="band" id="demo" hidden><p><b>Sample map.</b> Try anything here. Nothing is saved.</p><button id="undemo">Back to my map</button></div>
+<style>
+#pg{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(28px,4vw,56px);margin-top:16px}
+#card h3{font-size:18px;margin:24px 0 10px}#from{margin:0 0 6px}#r-s{font-size:22px;font-weight:800;min-height:54px}#rn{margin:8px 0 0;white-space:pre-line}
+.pks{display:flex;flex-wrap:wrap;gap:8px}.pk{display:flex;align-items:center;gap:8px;border-radius:22px;text-align:left;line-height:1.2;padding-block:6px}.pk i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}.pk small{font-weight:400;color:var(--soft);font-size:13px}
+.pk[aria-pressed=true]{background:#1967d2;border-color:#1967d2;color:#fff}.pk[aria-pressed=true] i{border:2px solid #fff}
+#r-more{margin-top:10px;max-width:340px}#ra{margin-top:26px}#r-go{background:#fbbc04;color:#15181f;border:0;padding:0 22px}#r-go:disabled{opacity:.5;cursor:default}
+#queue ul{list-style:none;margin:10px 0 0;padding:0}#queue li{border-top:1px solid var(--rule)}#queue button{width:100%;text-align:left;border:0;border-radius:0;background:none;padding:10px;line-height:1.3}#queue [aria-current]{background:var(--alt)}#queue small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+#tabs .has{color:#d93025}:root[data-theme=dark] #tabs .has{color:#f28b82}
+@media(max-width:760px){#pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="pend" style="padding-top:22px" hidden></section>
+<section class="band" id="mapv" style="padding-top:20px">
+ <div id="bar"><h2 id="count">On your mind</h2><div id="tools">
+  <button class="f" data-f="deal" aria-pressed="false"><i class="deal"></i>Dealing with</button><button class="f" data-f="think" aria-pressed="false"><i class="think"></i>Thinking about</button><button class="f" data-f="wait" aria-pressed="false"><i class="wait"></i>Waiting on</button>
+  <input id="q" type="search" placeholder="Search" aria-label="Search your map"></div></div>
+ <div id="mw"><div id="mm" role="group" aria-label="Mind map"><div id="world"><svg id="ln" aria-hidden="true"></svg><div id="nbs"></div></div><div id="zoom" hidden><button data-z="out" aria-label="Zoom out">−</button><button data-z="fit">Fit</button><button data-z="in" aria-label="Zoom in">+</button></div><div id="pop" hidden></div><div id="void" hidden><p id="voidt"></p><button data-try>See a sample map</button></div></div>
+ <aside id="side"></aside></div>
+</section>
+
+<style>
+#all{background:var(--alt)}#groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 32px;margin-top:18px}
+#groups h3{display:flex;align-items:center;gap:8px}#groups h3 i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+#groups ul{list-style:none;margin:8px 0 0;padding:0}#groups li{border-top:1px solid var(--rule)}
+#groups button{width:100%;text-align:left;background:none;border:0;padding:8px 0;line-height:1.3;overflow-wrap:anywhere}#groups small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+</style>
+<section class="band" id="all"><h2>By branch</h2><div id="groups"></div></section>
+</main>
+<style>#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:8px;display:flex;gap:14px;align-items:center;z-index:5}#toast button{background:none;color:inherit;border-color:currentColor}</style>
+<div id="toast" role="status" hidden><span id="toastt"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const AREAS=[['work','Work','#1a73e8'],['people','People','#d93025'],['money','Money','#188038'],['health','Health','#81c995'],['home','Home','#e37400'],['places','Plans','#669df6'],['ideas','Ideas','#fbbc04'],['other','Other','#5f6368']].map(([id,name,c])=>({id,name,c}));
+const APPS={calendar:'Calendar',reminders:'Reminders',notes:'Notes',whatsapp:'WhatsApp',market:'Marketplace',flights:'Flights',health:'Apple Health'};
+const STATE={deal:'Dealing with',think:'Thinking about',wait:'Waiting on'},SIZE={1:'A little',2:'Some',3:'A lot'};
+const WORDS={work:'work job boss client clients project launch meeting raise career office team deadline interview',people:'friend friends mom dad wife husband kids son daughter brother sister family talk birthday relationship wedding argument',money:'money budget rent debt taxes tax bill bills loan savings save sell selling sale buy price pay insurance',health:'health doctor sleep pain gym weight therapy stress anxiety tired diet exercise dentist',home:'home house apartment move moving kitchen repair clean cleaning furniture roof garden',places:'trip travel flight vacation visit plan plans weekend party holiday hotel',ideas:'idea ideas learn write book podcast start build someday wonder app'};
+const SAMPLE=[['','Miami trip','places','deal',3,'Flights are booked. Hotel still open.'],['','Finding a bigger apartment','home','think',3,'Closer to work, or more space?'],['','Spring launch','work','deal',3,'Waiting on final copy.'],['','Asking for a raise','work','think',2],['','Back pain','health','wait',2,'Referral should come this week.'],['','Selling the desk lamp','money','deal',1],['','Dana seems stressed lately','people','think',2,'Check in properly, not by text.'],['','Podcast about old maps','ideas','think',1],
+ ['flights','Flight to Miami','places'],['notes','Miami packing list','places'],['whatsapp','Levi wants the desk lamp','people'],['market','Buyer asked about the lamp','money'],['calendar','Spring launch call','work'],['notes','Apartment viewing notes','home'],['reminders','Call about back pain referral','health'],['whatsapp','Message from Dana','people'],['','Fixing the car','home','deal',2,'Sorted. New brakes in.',1],['','Dad’s birthday gift','people','think',2,'He loved the record player.',1],['notes','Brake quote for the car','home','',1,'',1],['whatsapp','Levi can pick up the lamp Sunday','','',1,'',0,1],['flights','Miami flight moved to 7:10 pm','','',1,'',0,1],['calendar','Dentist appointment','','',1,'Tuesday morning',0,1],['notes','Questions for the landlord','','',1,'Pets? Parking? Lease length?',0,1]];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const area=k=>AREAS.find(a=>a.id===k)||AREAS[7];
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const okDay=s=>/^\d{4}-\d\d-\d\d$/.test(s),frac=v=>typeof v==='number'&&v>=0&&v<=1?v:null;
+const dark=c=>['#fbbc04','#e37400','#669df6','#81c995'].includes(c)?'#15181f':'#fff';
+
+const hashView=()=>({'#archive':'archive','#pending':'pending'})[location.hash]||'map';
+let col=null,ready=false,raw={},real={},sample=false,edit=null,picked=false,gone=null,chain=Promise.resolve(),tt,sel=null,filter='',nodes=[],links=[],sig='',posn={},drag=null,skip=false,view=hashView(),ask=false,rev=null;
+
+$('lanes').innerHTML=AREAS.map((a,i)=>`<label style="--c:${a.c}"><input type="radio" name="lane" id="l-${a.id}" value="${a.id}"${i===7?' checked':''}><i></i>${a.name}</label>`).join('');
+$('src').innerHTML='<option value="">My own thought</option>'+Object.entries(APPS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+const laneV=()=>document.querySelector('[name=lane]:checked').value;
+
+// Everything, whichever day it was added. Storage stays one document per day added (e items, l links), merged in by id.
+function items(v=view){
+  return Object.keys(raw).sort().flatMap(d=>Object.entries(raw[d]?.e||{}).filter(([,e])=>e&&!e.x&&(e.ar||e.st==='done'?'archive':e.pd?'pending':'map')===v).map(([id,e])=>({id,day:d,s:String(e.s??''),n:String(e.n??''),k:area(e.k).id,src:APPS[e.src]?e.src:'',u:String(e.u??''),st:STATE[e.st]?e.st:'think',w:SIZE[e.w]?+e.w:2,pd:!!e.pd,rv:!!e.rv,px:frac(e.px),py:frac(e.py)})));
+}
+function put(d,patch,f='e'){
+  if(sample){const o=(raw[d]??={}),g=(o[f]??={});for(const i in patch)g[i]=patch[i]&&{...g[i],...patch[i]};draw();return Promise.resolve()}
+  // Saved in this browser, on this device only.
+  if(!ready)return Promise.reject({});
+  const next=JSON.parse(JSON.stringify(real)),o=(next[d]??={day:d}),g=(o[f]??={});for(const i in patch)g[i]=patch[i]&&{...g[i],...patch[i]};
+  try{localStorage.setItem(KEY,JSON.stringify(next))}catch(x){return Promise.reject({code:'quota_exceeded'})}
+  real=raw=next;draw();return Promise.resolve();
+}
+const KEY='lifemap';
+const say=t=>$('msg').textContent=t;
+const fail=e=>say(e?.code==='quota_exceeded'?'Not saved: your map is out of space.':'Not saved. Check your connection and try again.');
+const change=(e,p)=>put(e.day,{[e.id]:p}).catch(fail);
+function toast(t,undo){$('toastt').textContent=t;gone=undo;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,9000)}
+function showSample(on){$('toast').hidden=true;sample=on;sel=null;filter='';$('q').value='';posn={};if(edit)reset();raw=on?{[today()]:{l:{},e:Object.fromEntries(SAMPLE.map(([src,s,k,st,w,n,ar,pd],i)=>['s'+i,{src,s,k,st:st||'think',w:w||1,n:n||'',ar:!!ar,pd:!!pd,x:false}]))}}:real;$('demo').hidden=!on;say('');draw()}
+
+const STOP=new Set('with from that this have been were what when where into about your their them they then than some just call email will would could should after before over under more most very also only http https message messages wants asked finding asking getting thing things need needs want lately notes list'.split(' '));
+const words=e=>new Set((e.s+' '+(e.src?'':e.n)).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>3&&!STOP.has(w)&&!/^\d+$/.test(w)));
+const pair=(a,b)=>[a,b].sort().join('~');
+function relate(es){
+  const out=[],seen=new Set(),w=es.map(words),ids=new Set(es.map(e=>e.id)),n={};
+  for(const d in raw)Object.entries(raw[d]?.l||{}).forEach(([id,l])=>{if(l&&!l.x&&ids.has(l.a)&&ids.has(l.b)&&!seen.has(pair(l.a,l.b))){seen.add(pair(l.a,l.b));out.push({a:l.a,b:l.b,type:'mine',id,day:d,why:'You linked these'})}});
+  const c=[];es.forEach((a,i)=>es.forEach((b,j)=>{if(j<=i||a.rv||b.rv)return;const s=[...w[i]].filter(x=>w[j].has(x));if(s.length)c.push({a:a.id,b:b.id,s,r:s.length+(!!a.src!==!!b.src?.5:0)})}));
+  c.sort((x,y)=>y.r-x.r).forEach(l=>{if(seen.has(pair(l.a,l.b))||(n[l.a]||0)>=3||(n[l.b]||0)>=3)return;n[l.a]=(n[l.a]||0)+1;n[l.b]=(n[l.b]||0)+1;out.push({a:l.a,b:l.b,type:'topic',why:'Both mention '+l.s.slice(0,3).join(', ')})});
+  return out;
+}
+
+// ---- The map ----
+// The map is a square of side S, shown in a square window. k is the zoom (1 shows it all), cx and cy the middle of the window.
+let S=1,z=1,tx=0,ty=0,k=1,cx=.5,cy=.5;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function cam(){
+  const W=$('mm').clientWidth;if(!W)return;
+  k=clamp(k,1,Math.max(3,2*S/W));const half=.5/k;cx=clamp(cx,half,1-half);cy=clamp(cy,half,1-half);
+  z=k*W/S;tx=W/2-cx*S*z;ty=W/2-cy*S*z;
+  $('world').style.transform=`translate(${tx}px,${ty}px) scale(${z})`;$('mm').classList.toggle('in',k>1.01);menu();
+}
+// Zoom by f, keeping the point under (x,y) where it is.
+function zoomBy(f,x,y){
+  const W=$('mm').clientWidth;x??=W/2;y??=W/2;const u=(x-tx)/z/S,v=(y-ty)/z/S;
+  k=clamp(k*f,1,Math.max(3,2*S/W));cx=u+(W/2-x)/(k*W);cy=v+(W/2-y)/(k*W);cam();
+}
+function settle(W,H,n){
+  const by=Object.fromEntries(nodes.map(x=>[x.id,x]));
+  for(let k=0;k<n;k++){
+    const pull=k<n-80;
+    if(pull)nodes.forEach(a=>{if(!a.p||a.pin)return;const p=by[a.p],dx=p.x-a.x,dy=p.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-Math.max(a.L,p.r+a.r+12))*.05;a.x+=dx/d*f;a.y+=dy/d*f});
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(!d){dx=i-j;dy=1;d=Math.hypot(dx,dy)}
+      const o=a.r+b.r+10-d;if(o<=0)continue;const wa=!a.p?0:a.pin?.15:1,wb=!b.p?0:b.pin?.15:1,s=wa+wb;if(!s)continue;const ux=dx/d*o,uy=dy/d*o;a.x-=ux*wa/s;a.y-=uy*wa/s;b.x+=ux*wb/s;b.y+=uy*wb/s}
+    nodes.forEach(a=>{if(a.p){a.x=Math.min(W-a.r-6,Math.max(a.r+6,a.x));a.y=Math.min(H-a.r-6,Math.max(a.r+6,a.y))}});
+  }
+}
+function place(){
+  const by={};nodes.forEach(n=>{by[n.id]=n;posn[n.id]=[n.x,n.y];if(n.el)n.el.style.transform=`translate(${n.x-n.r}px,${n.y-n.r}px)`});
+  document.querySelectorAll('#ln line').forEach(l=>{const a=by[l.dataset.a],b=by[l.dataset.b];l.setAttribute('x1',a.x);l.setAttribute('y1',a.y);l.setAttribute('x2',b.x);l.setAttribute('y2',b.y)});
+}
+function drawMap(){
+  const W=$('mm').clientWidth;if(!W||drag)return;
+  const es=items(),rel=relate(es),s=JSON.stringify([view,W,es,rel,ready]);
+  if(s===sig){mark();return}sig=s;links=rel;
+  const own=es.filter(e=>!e.src),home={};
+  // An app item hangs off the thing it belongs to: your own link first, then the closest topic.
+  es.filter(e=>e.src).forEach(e=>{const l=links.find(l=>(l.a===e.id||l.b===e.id)&&own.some(o=>o.id===(l.a===e.id?l.b:l.a)&&(!e.rv||o.k===e.k)));if(l)home[e.id]=l.a===e.id?l.b:l.a});
+  const small=W<520,R=e=>e.src?(small?[0,45,50,60]:[0,48,57,76])[e.w]:(small?[0,39,48,60]:[0,44,57,76])[e.w];
+  // A bubble sits under the one you chose, else an app item under what it is about, else its branch.
+  const byId=Object.fromEntries(es.map(e=>[e.id,e])),up={};
+  es.forEach(e=>{const p=byId[e.u]?e.u:home[e.id];if(p)up[e.id]=p});
+  es.forEach(e=>{const seen=new Set([e.id]);for(let i=up[e.id];i;i=up[i]){if(seen.has(i)){delete up[e.id];break}seen.add(i)}});
+  const below=id=>es.filter(x=>up[x.id]===id);
+  const hubs=AREAS.filter(a=>es.some(e=>e.k===a.id&&!up[e.id])),fill=es.reduce((t,e)=>t+(R(e)+8)**2*3.14,0)+hubs.length*4500+9000;
+  S=Math.round(Math.max(W,Math.sqrt(fill*2.1)));const H=S,mx=S/2,my=S/2;$('world').style.width=$('world').style.height=S+'px';
+  nodes=[{id:'mid',x:mx,y:my,r:small?38:46}];
+  const load=e=>below(e.id).reduce((t,x)=>t+load(x)*.7,1),mine=hubs.map(a=>es.filter(e=>e.k===a.id&&!up[e.id])),tot=mine.flat().reduce((t,e)=>t+load(e),0)+hubs.length*.4;
+  const fan=(n,t,c)=>{const c2=below(n.id);c2.forEach((b,j)=>{const u=t+(j-(c2.length-1)/2)*.75,v=n.r+R(b)+14,m={id:b.id,p:n.id,leaf:b,r:R(b),x:n.x+Math.cos(u)*v,y:n.y+Math.sin(u)*v,c};nodes.push(m);fan(m,u,c)})};
+  let turn=-Math.PI/2;
+  hubs.forEach((a,i)=>{const sum=mine[i].reduce((t,e)=>t+load(e),0),arc=(sum+.4)/tot*6.283,m=turn+arc/2;let at=turn+.2/tot*6.283;turn+=arc;
+    nodes.push({id:'h:'+a.id,p:'mid',r:small?27:32,x:mx+Math.cos(m)*S*.17,y:my+Math.sin(m)*S*.17,c:a.c,name:a.name});
+    mine[i].forEach(e=>{const g=load(e)/tot*6.283,t=at+g/2;at+=g;const n={id:e.id,p:'h:'+a.id,leaf:e,r:R(e),x:mx+Math.cos(t)*S*.32,y:my+Math.sin(t)*S*.32,c:a.c};nodes.push(n);
+      fan(n,t,a.c)})});
+  nodes.forEach(n=>{const p=nodes.find(x=>x.id===n.p);if(p)n.L=Math.hypot(p.x-n.x,p.y-n.y);if(n.leaf&&n.leaf.px!=null&&n.leaf.py!=null){n.pin=true;n.x=n.leaf.px*S;n.y=n.leaf.py*S}});
+  settle(S,S,420);
+  const held=document.activeElement?.dataset?.n,joined=new Set(nodes.filter(n=>n.leaf&&!n.p.startsWith('h:')).map(n=>pair(n.id,n.p)));
+  const line=(a,b,t,c)=>`<line class="${t}" style="--c:${c}" data-a="${esc(a)}" data-b="${esc(b)}"/>`;
+  $('ln').innerHTML=nodes.filter(n=>n.p).map(n=>line(n.p,n.id,n.leaf&&!n.p.startsWith('h:')?'bit':'hub',n.c)).join('')+links.filter(l=>!joined.has(pair(l.a,l.b))).map(l=>line(l.a,l.b,l.type,nodes.find(n=>n.id===l.a).c)).join('');
+  $('nbs').innerHTML=nodes.map(n=>{const z=`width:${n.r*2}px;height:${n.r*2}px;--c:${n.c};--t:${dark(n.c)}`,e=n.leaf;
+    if(n.id==='mid')return `<button class="nb" id="mid" aria-label="Open or close the map" style="width:${n.r*2}px;height:${n.r*2}px"><svg viewBox="0 0 100 88" width="100%" height="100%" role="img" aria-label="Brain"><path fill="#f06292" d="M48 8C38 2 26 6 24 16C13 16 7 26 12 35C3 41 4 56 14 60C12 72 24 80 34 76C37 84 46 84 48 78ZM52 8C62 2 74 6 76 16C87 16 93 26 88 35C97 41 96 56 86 60C88 72 76 80 66 76C63 84 54 84 52 78Z"/><path fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" d="M24 16C24 24 30 29 38 27M12 35C20 33 27 37 28 45M14 60C20 54 30 54 36 60M34 76C33 69 38 65 46 66M48 42C42 41 38 44 38 49M76 16C76 24 70 29 62 27M88 35C80 33 73 37 72 45M86 60C80 54 70 54 64 60M66 76C67 69 62 65 54 66M52 42C58 41 62 44 62 49"/></svg></button>`;
+    if(!e)return `<button class="nb area" data-h="${n.id}" style="${z}">${n.name}</button>`;
+    return `<button class="nb leaf ${e.src?'app':e.st+' w'+e.w}" data-n="${esc(e.id)}" style="${z}" title="${esc(e.s)}"><span>${esc(e.s)}</span>${e.src?`<small>${APPS[e.src]}</small>`:''}</button>`}).join('');
+  [...$('nbs').children].forEach((el,i)=>nodes[i].el=el);
+  if(held)nodes.find(n=>n.id===held)?.el.focus({preventScroll:true});
+  $('void').hidden=es.length>0;$('void').lastElementChild.hidden=view==='archive';$('voidt').textContent=view==='archive'&&(ready||sample)?'Nothing archived yet. Click a bubble on your map and choose Archive to send it here.':ready||sample?'Your map is empty. Type anything you’re thinking about or dealing with, big or small, and it stays here until you’re done with it.':'Opening your map…';
+  place();cam();mark();
+}
+const hit=e=>{const q=$('q').value.trim().toLowerCase();return(!filter||(!e.src&&e.st===filter))&&(!q||(e.s+' '+e.n+' '+area(e.k).name+' '+(APPS[e.src]||'')).toLowerCase().includes(q))};
+// The menu that opens on the bubble you click.
+const acts=()=>ask?'<button data-act="keep">Keep it</button><button class="bad" data-act="delete">Delete forever</button>':view==='archive'?'<button data-act="restore">Put back on my map</button><button class="bad" data-act="ask">Delete</button>':'<button data-act="archive">Archive</button><button class="bad" data-act="ask">Delete</button>';
+function menu(){
+  const n=nodes.find(x=>x.id===sel),p=$('pop');p.hidden=!n||!!drag?.moved;if(p.hidden)return;
+  const o=(ask?'<p>Delete this forever? It can’t be undone.</p>':'')+'<div>'+acts()+(ask?'':'<button data-act="more" id="pmore">Details</button>')+'</div>';if(p.dataset.h!==o){p.dataset.h=o;p.innerHTML=o}
+  const W=$('mm').clientWidth,H=$('mm').clientHeight,w=p.offsetWidth,t=p.offsetHeight;
+  p.style.left=Math.max(8,Math.min(W-w-8,n.x*z+tx-w/2))+'px';const y=n.y*z+ty,g=n.r*z+10;p.style.top=clamp(y+g+t<H?y+g:y-g-t,8,Math.max(8,H-t-8))+'px';
+}
+// The map opens in steps: 0 is just the brain, 1 adds the branches, 2 shows everything.
+// flip holds the branches you pressed, which are the other way round from the rest.
+let depth=0;const flip=new Set();
+const branchOpen=k=>(depth>1)!==flip.has('h:'+k);
+function reveal(k){if(!depth){depth=1;flip.clear()}if(!branchOpen(k))flip.has('h:'+k)?flip.delete('h:'+k):flip.add('h:'+k)}
+function fold(){
+  const on=new Set(nodes.filter(n=>n.id==='mid'||(depth&&(!n.leaf||branchOpen(n.leaf.k)))).map(n=>n.id));
+  nodes.forEach(n=>{n.el.style.display=on.has(n.id)?'':'none';if(n.p==='mid')n.el.setAttribute('aria-expanded',depth>0&&branchOpen(n.id.slice(2)))});
+  document.querySelectorAll('#ln line').forEach(l=>l.style.display=on.has(l.dataset.a)&&on.has(l.dataset.b)?'':'none');
+}
+function mark(){
+  fold();
+  const near=new Set([sel]);if(sel)links.forEach(l=>{if(l.a===sel)near.add(l.b);if(l.b===sel)near.add(l.a)});
+  const lit=e=>sel?near.has(e.id):hit(e),off=new Set();
+  nodes.forEach(n=>{if(!n.leaf)return;const d=!lit(n.leaf);if(d)off.add(n.id);n.el.classList.toggle('sel',n.id===sel);n.el.classList.toggle('dim',d)});
+  document.querySelectorAll('#ln line').forEach(l=>{const a=l.dataset.a,b=l.dataset.b;l.classList.toggle('dim',sel?(a!==sel&&b!==sel):off.has(a)||off.has(b))});
+  document.querySelectorAll('.f').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));menu();
+}
+function draw(){
+  const np=items('pending').length,pend=view==='pending';
+  $('t-pending').textContent='Pending'+(np?' ('+np+')':'');$('t-pending').setAttribute('aria-selected',pend);$('t-pending').classList.toggle('has',np>0);
+  $('mapv').hidden=$('all').hidden=pend;$('pend').hidden=!pend;
+  const es=items(),own=es.filter(e=>!e.src);
+  if(sel&&!es.some(e=>e.id===sel))sel=null;
+  const arc=view==='archive',na=items('archive').length;
+  $('count').textContent=arc?(es.length?es.length+(es.length>1?' things':' thing')+' in your archive':'Your archive'):own.length?own.length+(own.length>1?' things':' thing')+' on your mind':'On your mind';
+  $('t-map').setAttribute('aria-selected',view==='map');$('t-archive').setAttribute('aria-selected',arc);$('t-archive').textContent='Archive'+(na?' ('+na+')':'');$('mm').classList.toggle('arc',arc);document.querySelectorAll('.f').forEach(b=>b.hidden=arc);
+  if(pend){review(es);return}
+  drawMap();side();
+  $('groups').innerHTML=AREAS.map(a=>[a,es.filter(e=>e.k===a.id&&hit(e)).sort((x,y)=>!!x.src-!!y.src||y.w-x.w)]).filter(g=>g[1].length).map(([a,l])=>`<div style="--c:${a.c}"><h3><i></i>${a.name}</h3><ul>${l.map(e=>`<li><button data-pick="${esc(e.id)}">${esc(e.s)}<small>${e.src?'From '+APPS[e.src]:STATE[e.st]+(e.n?'. '+esc(e.n.split('\n')[0].slice(0,90)):'')}</small></button></li>`).join('')}</ul></div>`).join('')||`<p class="soft">${es.length?'Nothing matches.':(arc?'Archived bubbles are also listed here.':'Everything you add is also listed here.')}</p>`;
+}
+function side(){
+  const es=items(),e=es.find(x=>x.id===sel),box=$('side');let o;
+  const con=id=>links.filter(l=>l.a===id||l.b===id);
+  if(!e&&view==='archive')o=`<h3>Off your mind, not gone</h3><p>Archived bubbles keep their notes and links. Click one to put it back on your map or delete it forever.</p>`;
+  else if(!e){const top=es.filter(x=>!x.src).map(x=>({x,n:con(x.id).length})).sort((a,b)=>b.x.w-a.x.w||(b.x.st==='deal')-(a.x.st==='deal')||b.n-a.n).slice(0,4);
+    o=(top.length?`<h3>Taking up the most room</h3><ul style="margin-top:8px">${top.map(({x,n})=>`<li><button data-pick="${esc(x.id)}">${esc(x.s)}<small>${STATE[x.st]}${n?', '+n+(n>1?' connections':' connection'):''}</small></button></li>`).join('')}</ul>`:'')+
+    `<h4>How it works</h4><p>Bigger bubbles take up more room in your head. Small white ones come from an app and attach to the thing they’re about.</p><p>Tap a bubble to open it. Drag it where you like, or drop it on another to put it underneath.</p>${nodes.some(n=>n.pin)?'<button id="tidy">Tidy up the map</button> ':''}${sample||!es.length?'':'<button data-try>See a sample map</button>'}`}
+  else{const ls=con(sel);
+    const seg=(k,m)=>`<div class="seg">${Object.entries(m).map(([v,t])=>`<button data-set="${k}" data-v="${v}" aria-pressed="${String(e[k])===v}">${t}</button>`).join('')}</div>`;
+    o=`<h3>${esc(e.s)}</h3><p class="soft">${area(e.k).name}${e.src?', from '+APPS[e.src]:''}</p>
+    ${e.src||view==='archive'?'':`<h4>Where it stands</h4>${seg('st',{deal:'Dealing',think:'Thinking',wait:'Waiting'})}<h4>Room it takes up</h4>${seg('w',SIZE)}`}
+    <h4>Notes</h4>${e.n?`<p>${esc(e.n)}</p>`:''}<form id="tf"><input id="th" maxlength="500" placeholder="Add a thought" aria-label="Add a thought"><button>Add</button></form>
+    <h4>Sits under</h4><select id="su" aria-label="Sits under"><option value="">${area(e.k).name} branch</option>${es.filter(x=>x.id!==sel&&!under(sel,es).some(y=>y.id===x.id)).map(x=>`<option value="${esc(x.id)}"${x.id===e.u?' selected':''}>${esc(x.s)}</option>`).join('')}</select>
+    <h4>Connected to</h4><ul>${ls.map(l=>{const b=es.find(x=>x.id===(l.a===sel?l.b:l.a));return `<li><button data-pick="${esc(b.id)}">${esc(b.s)}<small>${esc(l.why)}</small></button>${l.type==='mine'?`<button class="un" data-un="${esc(l.id)}">Unlink</button>`:''}</li>`}).join('')||'<li class="soft">Nothing yet</li>'}</ul>
+    <select id="lk" aria-label="Link to another bubble"><option value="">Link to…</option>${es.filter(x=>x.id!==sel&&!ls.some(l=>l.type==='mine'&&(l.a===x.id||l.b===x.id))).map(x=>`<option value="${esc(x.id)}">${esc(x.s)}</option>`).join('')}</select>
+    <div class="acts" style="margin-top:14px">${acts()}${ask?'':'<button id="ed">Edit</button><button id="shut">Close</button>'}</div>${ask?'<p>Deleting can’t be undone.</p>':''}`}
+  const f=document.activeElement,typing=box.contains(f)&&(f.id==='lk'||f.id==='su'||(f.id==='th'&&f.value));
+  if(box.dataset.h!==o&&!(typing&&box.dataset.s===sel)){box.dataset.h=o;box.dataset.s=sel;box.innerHTML=o}
+}
+function pick(id){const it=id&&items(view==='archive'?'archive':'map').find(x=>x.id===id);if(it)reveal(it.k);ask=false;sel=id;mark();side()}
+const cur=()=>items().find(e=>e.id===sel);
+async function join(a,b){const [x,y]=[a,b].sort();try{await put(today(),{['l_'+x+'_'+y]:{a:x,b:y,x:false}},'l');say('Linked.')}catch(e){fail(e)}}
+
+// ---- Bubbles under bubbles ----
+function under(id,es,seen=new Set([id])){return es.filter(x=>x.u===id&&!seen.has(x.id)&&seen.add(x.id)).flatMap(x=>[x,...under(x.id,es,seen)])}
+function fillUnder(self,value){
+  const es=items(view==='archive'?'archive':'map'),no=new Set(self?[self,...under(self,es).map(x=>x.id)]:[]);
+  $('u').innerHTML='<option value="">The branch itself</option>'+es.filter(x=>!no.has(x.id)).map(x=>`<option value="${esc(x.id)}">${esc(x.s)}</option>`).join('');
+  $('u').value=value;if($('u').selectedIndex<0)$('u').value='';
+}
+// Put a bubble (and what is under it) under another, or back on a branch.
+async function nest(id,u,k){
+  const es=items(),e=es.find(x=>x.id===id),p=es.find(x=>x.id===u);if(!e||(e.u===u&&!k))return;
+  const kids=under(id,es);if(u===id||kids.some(x=>x.id===u)){say('A bubble can’t sit under its own child.');return}
+  const to=k||p?.k||e.k,old={u:e.u,k:e.k};
+  try{const by={};[e,...kids].forEach(x=>(by[x.day]??={})[x.id]={k:to,px:null,py:null});by[e.day][e.id].u=u;for(const d in by)await put(d,by[d]);
+    if(!k)toast(p?'Moved under '+p.s:'Moved to '+area(to).name,()=>nest(id,old.u,old.k))}catch(x){fail(x)}
+}
+
+// ---- Pending: every item that arrives by itself waits here until it has a branch, a size and its connections ----
+function guess(t){const w=t.toLowerCase().split(/[^a-z]+/);return Object.keys(WORDS).find(k=>WORDS[k].split(' ').some(x=>w.includes(x)))}
+function review(es){
+  const box=$('pend'),F=document.activeElement?.id;
+  if(!es.length){rev=null;box.innerHTML=`<h2>Nothing to review</h2><p>When your apps are connected, anything they send waits here first. It only goes on your map after you choose its branch, size and connections.</p><div class="acts"><button data-view="map">Go to my map</button>${sample?'':'<button data-try>Try it with sample items</button>'}</div>`;return}
+  const e=es.find(x=>x.id===sel)||es[0];sel=e.id;if(rev?.id!==e.id){rev={id:e.id,s:e.s,k:'',w:0,st:'',l:[],alone:false}}
+  const all=items('map'),w=words({...e,src:''}),sug=all.map(x=>({x,n:[...words(x)].filter(t=>w.has(t)).length})).filter(m=>m.n).sort((a,b)=>!!a.x.src-!!b.x.src||b.n-a.n).slice(0,5).map(m=>m.x);
+  const shown=[...sug,...all.filter(x=>rev.l.includes(x.id)&&!sug.includes(x))],g=guess(e.s+' '+e.n)||sug[0]?.k;
+  const left=[!rev.k&&'a branch',!rev.w&&'how much room it takes up',!rev.st&&'where it stands',!rev.l.length&&!rev.alone&&'its connections'].filter(Boolean);
+  const opt=(id,on,data,t,c)=>`<button type="button" id="${esc(id)}" class="pk" aria-pressed="${!!on}" ${data}>${c?`<i style="--c:${c}"></i>`:''}${t}</button>`;
+  box.innerHTML=`<h2>${es.length} pending ${es.length>1?'items':'item'} to review</h2><div id="pg"><form id="card">
+    <p class="soft" id="from">From ${APPS[e.src]||'an app'}</p><label for="r-s" class="vh">Name</label><input id="r-s" maxlength="120" value="${esc(rev.s)}">${e.n?`<p id="rn">${esc(e.n)}</p>`:''}
+    <h3>Which branch?</h3><div class="pks">${AREAS.map(a=>opt('r-k-'+a.id,rev.k===a.id,`data-rk="${a.id}"`,a.name+(a.id===g&&!rev.k?' <small>suggested</small>':''),a.c)).join('')}</div>
+    <h3>How much room does it take up?</h3><div class="pks">${Object.entries(SIZE).map(([v,t])=>opt('r-w-'+v,rev.w===+v,`data-rw="${v}"`,t)).join('')}</div>
+    <h3>Where does it stand?</h3><div class="pks">${Object.entries(STATE).map(([v,t])=>opt('r-t-'+v,rev.st===v,`data-rs="${v}"`,t)).join('')}</div>
+    <h3>What does it connect to?</h3><div class="pks">${shown.map(x=>opt('r-l-'+x.id,rev.l.includes(x.id),`data-rl="${esc(x.id)}"`,esc(x.s),area(x.k).c)).join('')}${opt('r-alone',rev.alone,'','Nothing, it stands alone')}</div>
+    <select id="r-more" aria-label="Connect to something else"><option value="">Connect to something else…</option>${all.filter(x=>!shown.includes(x)).map(x=>`<option value="${esc(x.id)}">${esc(x.s)}</option>`).join('')}</select>
+    <div class="acts" id="ra"><button id="r-go"${left.length?' disabled':''}>Add to my map</button>${ask?'<button type="button" data-act="keep">Keep it</button><button type="button" class="bad" data-act="delete">Delete forever</button>':'<button type="button" data-act="archive">Archive</button><button type="button" class="bad" data-act="ask">Delete</button>'}</div>
+    <p class="soft" role="status">${ask?'Deleting can’t be undone.':left.length?'Still to choose: '+left.join(', ')+'.':'Ready to add.'}</p></form>
+    <div id="queue"><h3>Waiting</h3><ul>${es.map(x=>`<li><button data-next="${esc(x.id)}"${x===e?' aria-current="true"':''}>${esc(x.s)}<small>${APPS[x.src]||'From an app'}</small></button></li>`).join('')}</ul></div></div>`;
+  if(F&&$(F))$(F).focus({preventScroll:true});
+}
+$('pend').addEventListener('input',ev=>{if(ev.target.id==='r-s')rev.s=ev.target.value});
+$('pend').addEventListener('change',ev=>{const v=ev.target.value;if(ev.target.id==='r-more'&&v){rev.alone=false;rev.l=[...rev.l,v];draw()}});
+$('pend').addEventListener('submit',async ev=>{ev.preventDefault();const e=cur(),v=rev;if(!e||!v||$('r-go').disabled)return;$('r-go').disabled=true;
+  try{const l={};v.l.forEach(id=>{const [a,b]=[e.id,id].sort();l['l_'+a+'_'+b]={a,b,x:false}});if(v.l.length)await put(today(),l,'l');
+    await put(e.day,{[e.id]:{s:v.s.trim()||e.s,k:v.k,w:v.w,st:v.st,rv:true,pd:false}});
+    toast('Added to your map',()=>put(e.day,{[e.id]:{pd:true}}));$('tabs').scrollIntoView({block:'nearest'})}catch(x){fail(x);say('Not saved. Try again.');draw()}});
+
+// ---- Adding and editing ----
+function mode(){const on=!!edit;$('whatl').textContent=on?'Edit':'What’s on your mind?';$('save').textContent=on?'Save':'Add';$('cancel').hidden=!on}
+function reset(){edit=null;picked=false;$('more').open=false;$('form').reset();mode()}
+function open(e){edit={day:e.day,id:e.id};picked=true;$('more').open=true;$('what').value=e.s;$('l-'+e.k).checked=true;$('st').value=e.st;$('w').value=e.w;$('src').value=e.src;$('note').value=e.n;fillUnder(e.id,e.u);say('');mode();$('top').scrollIntoView();$('what').focus({preventScroll:true})}
+$('form').addEventListener('submit',async ev=>{
+  ev.preventDefault();if($('save').disabled)return;const s=$('what').value.trim();if(!s){say('Type something first.');return}
+  const o=edit,id=o?o.id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),e={s,k:items(view==='archive'?'archive':'map').find(x=>x.id===$('u').value)?.k||laneV(),u:$('u').value,st:$('st').value,w:+$('w').value,src:$('src').value,n:$('note').value.trim(),x:false};
+  $('save').disabled=true;say('Saving…');
+  try{const all=items(view==='archive'?'archive':'map'),was=o&&all.find(x=>x.id===id);
+    if(was&&(was.u!==e.u||was.k!==e.k)){e.px=null;e.py=null}
+    await put(o?o.day:today(),{[id]:e});if(was&&was.k!==e.k)for(const x of under(id,all))await put(x.day,{[x.id]:{k:e.k,px:null,py:null}});reset();if(!o){reveal(e.k);mark()}if(!o&&view!=='map')go('map');say(o?'Changes saved.':'Added to '+area(e.k).name+'.');if(o)pick(id)}catch(x){fail(x)}
+  $('save').disabled=false;
+});
+$('undo').addEventListener('click',()=>{$('toast').hidden=true;gone?.().catch(fail)});
+$('cancel').addEventListener('click',()=>{reset();say('')});
+$('lanes').addEventListener('change',()=>{picked=true;$('u').value=''});
+$('more').addEventListener('toggle',()=>{if(!edit)fillUnder(null,$('u').value)});
+$('what').addEventListener('input',()=>{if(!picked)$('l-'+(guess($('what').value)||'other')).checked=true});
+$('q').addEventListener('input',()=>{sel=null;draw()});
+$('undemo').addEventListener('click',()=>showSample(false));
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const e=cur(),d=b.dataset;
+  if('try' in d)showSample(true);
+  else if(d.f){filter=filter===d.f?'':d.f;sel=null;draw()}
+  else if(d.pick){pick(d.pick);if($('groups').contains(b)){const n=nodes.find(x=>x.id===d.pick);if(n){cx=n.x/S;cy=n.y/S;cam()}$('bar').scrollIntoView()}}
+  else if(d.z){if(d.z==='fit'){k=1;cam()}else zoomBy(d.z==='in'?1.4:1/1.4)}
+  else if(d.view)go(d.view);
+  else if(d.next){sel=d.next;ask=false;draw()}
+  else if(d.rk){rev.k=d.rk;draw()}
+  else if(d.rw){rev.w=+d.rw;draw()}
+  else if(d.rs){rev.st=d.rs;draw()}
+  else if(d.rl){rev.alone=false;rev.l=rev.l.includes(d.rl)?rev.l.filter(x=>x!==d.rl):[...rev.l,d.rl];draw()}
+  else if(b.id==='r-alone'){rev.alone=!rev.alone;if(rev.alone)rev.l=[];draw()}
+  else if(b.id==='tidy'){const by={};items().filter(x=>x.px!=null).forEach(x=>(by[x.day]??={})[x.id]={px:null,py:null});Object.keys(by).forEach(k=>put(k,by[k]).catch(fail))}
+  else if(b.id==='shut')pick(null);
+  else if(!e)return;
+  else if(b.id==='ed')open(e);
+  else if(d.set)change(e,{[d.set]:d.set==='w'?+d.v:d.v});
+  else if(d.un){const l=links.find(l=>l.id===d.un);if(l)put(l.day,{[l.id]:{a:l.a,b:l.b,x:true}},'l').catch(fail)}
+  else if(d.act==='ask'||d.act==='keep'){ask=d.act==='ask';draw()}
+  else if(d.act==='more')$('side').scrollIntoView({block:'nearest'});
+  else if(d.act==='archive')shelve(e,true,'Moved to your archive');
+  else if(d.act==='restore')shelve(e,false,e.pd?'Back in Pending':'Back on your map');
+  else if(d.act==='delete')erase(e)});
+// Small app bubbles attached to a thing travel with it.
+async function shelve(e,ar,msg){
+  const branch=id=>nodes.filter(n=>n.p===id).flatMap(n=>[n.leaf,...branch(n.id)]),set=[e,...branch(e.id)];
+  const to=async v=>{const by={};set.forEach(x=>(by[x.day]??={})[x.id]={ar:v,st:x.st});for(const d in by)await put(d,by[d])};
+  try{await to(ar);toast(msg,()=>to(!ar))}catch(x){fail(x)}
+}
+function go(v){if(v!==view){view=v;sel=null;ask=false;filter='';$('q').value='';if(edit)reset();draw()}if(hashView()!==v)location.hash=v}
+addEventListener('hashchange',()=>go(hashView()));
+// Deleting overwrites the saved bubble and its links with nothing, so no copy of the text is kept.
+async function erase(e){
+  try{for(const x of ['map','pending','archive'].flatMap(v=>items(v)))if(x.u===e.id)await put(x.day,{[x.id]:{u:'',px:null,py:null}});
+    for(const d in raw){const l={};Object.entries(raw[d]?.l||{}).forEach(([i,x])=>{if(x&&(x.a===e.id||x.b===e.id))l[i]=null});if(Object.keys(l).length)await put(d,l,'l')}
+    await put(e.day,{[e.id]:null});if(edit?.id===e.id)reset();sel=null;ask=false;$('toast').hidden=true;say('Deleted forever.');draw()}catch(x){fail(x)}
+}
+$('side').addEventListener('submit',ev=>{ev.preventDefault();const v=$('th').value.trim(),e=cur();if(!v||!e)return;$('th').value='';change(e,{n:(e.n?e.n+'\n':'')+v})});
+$('side').addEventListener('change',e=>{if(e.target.id==='su'){const v=e.target.value;e.target.blur();nest(sel,v)}if(e.target.id==='lk'&&e.target.value){const v=e.target.value;e.target.blur();join(sel,v)}});
+
+// ---- Dragging: move a bubble, or drop it on another to link ----
+const win=ev=>{const b=$('mm').getBoundingClientRect();return[ev.clientX-b.left,ev.clientY-b.top]};
+const at=ev=>{const [x,y]=win(ev);return[(x-tx)/z,(y-ty)/z]};
+// One finger or the mouse on the background moves the view; two fingers zoom.
+const fingers=new Map();let pan=null;
+const two=()=>{const [a,b]=[...fingers.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
+const noClick=()=>{skip=true;setTimeout(()=>skip=false,80)};
+$('mm').addEventListener('pointerdown',ev=>{if(ev.button||ev.target.closest('#zoom,#pop,#void'))return;fingers.set(ev.pointerId,win(ev));
+  if(fingers.size===2){drop(true);pan=two()}else if(fingers.size===1&&!ev.target.closest('.leaf')){const [x,y]=win(ev);pan={x,y,still:true}}},true);
+$('mm').addEventListener('pointermove',ev=>{if(!fingers.has(ev.pointerId))return;fingers.set(ev.pointerId,win(ev));if(!pan)return;const W=$('mm').clientWidth;
+  if(fingers.size>=2){const n=two();cx-=(n.x-pan.x)/(k*W);cy-=(n.y-pan.y)/(k*W);zoomBy(n.d/pan.d,n.x,n.y);pan=n;noClick()}
+  else{const [x,y]=win(ev);if(k<=1.01||(pan.still&&Math.hypot(x-pan.x,y-pan.y)<6))return;cx-=(x-pan.x)/(k*W);cy-=(y-pan.y)/(k*W);pan={x,y,still:false};$('mm').setPointerCapture(ev.pointerId);cam();noClick()}});
+const lift=ev=>{fingers.delete(ev.pointerId);pan=null;if(fingers.size===1){const [[x,y]]=fingers.values();pan={x,y,still:true}}};
+addEventListener('pointerup',lift);addEventListener('pointercancel',lift);
+// The zoom buttons show when you press the map and go away when you press again elsewhere.
+document.addEventListener('click',ev=>{const t=ev.target;if(skip||t.closest('#zoom,#mid,.area'))return;$('zoom').hidden=t.closest('#mm')&&!t.closest('#pop,#void')?!$('zoom').hidden:true});
+$('mm').addEventListener('wheel',ev=>{if(!ev.ctrlKey&&!ev.metaKey)return;ev.preventDefault();zoomBy(Math.exp(-ev.deltaY*.01),...win(ev))},{passive:false});
+$('nbs').addEventListener('pointerdown',ev=>{const el=ev.target.closest('.leaf');if(!el||ev.button||fingers.size>1)return;const n=nodes.find(x=>x.el===el),[x,y]=at(ev);drag={n,ox:n.x-x,oy:n.y-y,sx:x,sy:y,x0:n.x,y0:n.y,moved:false,hit:null};el.setPointerCapture(ev.pointerId);el.style.zIndex=3});
+$('nbs').addEventListener('pointermove',ev=>{if(!drag)return;const [x,y]=at(ev),n=drag.n;if(!drag.moved&&Math.hypot(x-drag.sx,y-drag.sy)*z<6)return;drag.moved=true;const W=S,H=S;
+  n.x=Math.min(W-n.r,Math.max(n.r,x+drag.ox));n.y=Math.min(H-n.r,Math.max(n.r,y+drag.oy));
+  const h=nodes.find(m=>m.leaf&&m!==n&&Math.hypot(m.x-n.x,m.y-n.y)<m.r*.9);if(h!==drag.hit){drag.hit?.el.classList.remove('drop');h?.el.classList.add('drop');drag.hit=h}place();$('pop').hidden=true});
+function drop(cancel){if(!drag)return;const d=drag,n=d.n;drag=null;n.el.style.zIndex='';d.hit?.el.classList.remove('drop');if(!d.moved)return;skip=true;setTimeout(()=>skip=false,50);
+  if(cancel||d.hit){n.x=d.x0;n.y=d.y0;place();menu();if(!cancel)nest(n.id,d.hit.id);return}
+  const W=S,H=S;change(n.leaf,{px:+(n.x/W).toFixed(4),py:+(n.y/H).toFixed(4)}).then(()=>{sig='';draw()})}
+$('nbs').addEventListener('pointerup',()=>drop());$('nbs').addEventListener('pointercancel',()=>drop(true));
+$('mm').addEventListener('click',ev=>{if(skip||ev.target.closest('#void,#pop,#zoom'))return;if(ev.target.closest('#mid')){depth=(depth+1)%3;flip.clear();if(!depth){k=1;cam()}pick(null);return}
+  const hub=ev.target.closest('.area');if(hub){const i=hub.dataset.h;flip.has(i)?flip.delete(i):flip.add(i);pick(null);return}
+  const el=ev.target.closest('.leaf');if(el)pick(el.dataset.n===sel?null:el.dataset.n);else if(sel)pick(null)});
+const ro=new ResizeObserver(()=>drawMap());ro.observe($('mm'));
+
+// ---- Start ----
+const F=['what','src','st','w','note','u'];
+window.claude?.hot?.snapshot(()=>({edit,picked,lane:laneV(),open:$('more').open,f:F.map(i=>$(i).value)}));
+function start(s){
+  if(s?.f?.length===F.length){edit=s.edit||null;picked=!!s.picked;$('more').open=!!s.open;F.forEach((i,n)=>$(i).value=s.f[n]??'');if($('l-'+s.lane))$('l-'+s.lane).checked=true;mode()}
+  draw();connect();
+}
+function connect(){
+  try{real=JSON.parse(localStorage.getItem(KEY))||{}}catch(x){say('Your saved map can’t be read, so nothing will be saved over it.');return}
+  raw=real;ready=true;$('save').disabled=false;say('Saved on this device only.');navigator.storage?.persist?.();
+  draw();backups();
+}
+function backups(){
+  const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:16px';
+  bar.innerHTML='<button type="button">Save backup</button><button type="button">Restore backup</button><input type="file" accept=".json,application/json" hidden>';
+  document.body.append(bar);const [out,back,file]=bar.children;
+  out.onclick=async()=>{const f=new File([JSON.stringify(real)],'life-map-backup-'+today()+'.json',{type:'application/json'});
+    if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(x){}return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()};
+  back.onclick=()=>file.click();
+  file.onchange=async()=>{try{const data=JSON.parse(await file.files[0].text()),ds=Object.keys(data);
+      if(!ds.length||!ds.every(okDay))throw 0;
+      if(!confirm('Replace your map with this backup?'))return;
+      localStorage.setItem(KEY,JSON.stringify(data));location.reload()}catch(x){say('That file isn’t a Life map backup.')}file.value=''};
+}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script>
+</body></html>
