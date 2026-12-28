@@ -99,7 +99,7 @@ summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:fl
 <nav id="tabs" role="tablist" aria-label="Maps"><button role="tab" id="t-map" data-view="map" aria-selected="true">My map</button><button role="tab" id="t-pending" data-view="pending" aria-selected="false">Pending</button><button role="tab" id="t-archive" data-view="archive" aria-selected="false">Archive</button></nav>
 <div class="band" id="demo" hidden><p><b>Sample map.</b> Try anything here. Nothing is saved.</p><button id="undemo">Back to my map</button></div>
 <style>
-#pg{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(28px,4vw,56px);margin-top:16px}
+#pg{display:flex;flex-direction:column;gap:28px;margin-top:16px}#queue ul{max-height:320px;overflow:auto}#queue li{display:flex;align-items:center}#queue li button{flex:1;min-width:0}#queue input{width:22px;height:22px;margin:10px;flex:none}.qh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.qh label{display:flex;align-items:center}#queue .qh button{width:auto;border:1px solid var(--rule);border-radius:10px;padding:8px 14px}
 #card h3{font-size:18px;margin:24px 0 10px}#from{margin:0 0 6px}#r-s{font-size:22px;font-weight:800;min-height:54px}#rn{margin:8px 0 0;white-space:pre-line}
 .pks{display:flex;flex-wrap:wrap;gap:8px}.pk{display:flex;align-items:center;gap:8px;border-radius:22px;text-align:left;line-height:1.2;padding-block:6px}.pk i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}.pk small{font-weight:400;color:var(--soft);font-size:13px}
 .pk[aria-pressed=true]{background:#1967d2;border-color:#1967d2;color:#fff}.pk[aria-pressed=true] i{border:2px solid #fff}
@@ -338,7 +338,9 @@ function review(es){
   const shown=[...sug,...all.filter(x=>rev.l.includes(x.id)&&!sug.includes(x))],g=guess(e.s+' '+e.n)||sug[0]?.k;
   const left=[!rev.k&&'a branch',!rev.w&&'how much room it takes up',!rev.st&&'where it stands',!rev.l.length&&!rev.alone&&'its connections'].filter(Boolean);
   const opt=(id,on,data,t,c)=>`<button type="button" id="${esc(id)}" class="pk" aria-pressed="${!!on}" ${data}>${c?`<i style="--c:${c}"></i>`:''}${t}</button>`;
-  box.innerHTML=`<h2>${es.length} pending ${es.length>1?'items':'item'} to review</h2><div id="pg"><form id="card">
+  for(const id of marked)if(!es.some(x=>x.id===id))marked.delete(id);
+  const top=box.querySelector('#queue ul')?.scrollTop||0;
+  box.innerHTML=`<h2>${es.length} pending ${es.length>1?'items':'item'} to review</h2><div id="pg"><div id="queue"><h3>Waiting</h3><div class="qh"><label><input type="checkbox" id="c-all"${es.every(x=>marked.has(x.id))?' checked':''}>Select all</label><button type="button" id="c-del" class="bad"${marked.size?'':' disabled'}>${sure?`Tap again to delete ${marked.size} forever`:`Delete selected (${marked.size})`}</button></div><ul>${es.map(x=>`<li><input type="checkbox" id="c-${esc(x.id)}" data-mark="${esc(x.id)}" aria-label="Select ${esc(x.s)}"${marked.has(x.id)?' checked':''}><button type="button" data-next="${esc(x.id)}"${x===e?' aria-current="true"':''}>${esc(x.s)}<small>${APPS[x.src]||'From an app'}</small></button></li>`).join('')}</ul></div><form id="card">
     <p class="soft" id="from">From ${APPS[e.src]||'an app'}</p><label for="r-s" class="vh">Name</label><input id="r-s" maxlength="120" value="${esc(rev.s)}">${e.n?`<p id="rn">${esc(e.n)}</p>`:''}
     <h3>Which branch?</h3><div class="pks">${AREAS.map(a=>opt('r-k-'+a.id,rev.k===a.id,`data-rk="${a.id}"`,a.name+(a.id===g&&!rev.k?' <small>suggested</small>':''),a.c)).join('')}</div>
     <h3>How much room does it take up?</h3><div class="pks">${Object.entries(SIZE).map(([v,t])=>opt('r-w-'+v,rev.w===+v,`data-rw="${v}"`,t)).join('')}</div>
@@ -346,10 +348,20 @@ function review(es){
     <h3>What does it connect to?</h3><div class="pks">${shown.map(x=>opt('r-l-'+x.id,rev.l.includes(x.id),`data-rl="${esc(x.id)}"`,esc(x.s),area(x.k).c)).join('')}${opt('r-alone',rev.alone,'','Nothing, it stands alone')}</div>
     <select id="r-more" aria-label="Connect to something else"><option value="">Connect to something else…</option>${all.filter(x=>!shown.includes(x)).map(x=>`<option value="${esc(x.id)}">${esc(x.s)}</option>`).join('')}</select>
     <div class="acts" id="ra"><button id="r-go"${left.length?' disabled':''}>Add to my map</button>${ask?'<button type="button" data-act="keep">Keep it</button><button type="button" class="bad" data-act="delete">Delete forever</button>':'<button type="button" data-act="archive">Archive</button><button type="button" class="bad" data-act="ask">Delete</button>'}</div>
-    <p class="soft" role="status">${ask?'Deleting can’t be undone.':left.length?'Still to choose: '+left.join(', ')+'.':'Ready to add.'}</p></form>
-    <div id="queue"><h3>Waiting</h3><ul>${es.map(x=>`<li><button data-next="${esc(x.id)}"${x===e?' aria-current="true"':''}>${esc(x.s)}<small>${APPS[x.src]||'From an app'}</small></button></li>`).join('')}</ul></div></div>`;
+    <p class="soft" role="status">${ask?'Deleting can’t be undone.':left.length?'Still to choose: '+left.join(', ')+'.':'Ready to add.'}</p></form></div>`;
+  box.querySelector('#queue ul').scrollTop=top;
   if(F&&$(F))$(F).focus({preventScroll:true});
 }
+// Tick waiting items and delete them together. The button asks once more first.
+const marked=new Set();let sure=false;
+$('pend').addEventListener('change',ev=>{const t=ev.target;
+  if(t.id==='c-all'){items('pending').forEach(x=>t.checked?marked.add(x.id):marked.delete(x.id))}
+  else if(t.dataset.mark){t.checked?marked.add(t.dataset.mark):marked.delete(t.dataset.mark)}else return;
+  sure=false;draw()});
+$('pend').addEventListener('click',async ev=>{if(!ev.target.closest('#c-del')||!marked.size)return;
+  if(!sure){sure=true;draw();return}
+  sure=false;const gone=items('pending').filter(x=>marked.has(x.id));marked.clear();
+  for(const x of gone)await erase(x);say(gone.length+' deleted forever.')});
 $('pend').addEventListener('input',ev=>{if(ev.target.id==='r-s')rev.s=ev.target.value});
 $('pend').addEventListener('change',ev=>{const v=ev.target.value;if(ev.target.id==='r-more'&&v){rev.alone=false;rev.l=[...rev.l,v];draw()}});
 $('pend').addEventListener('submit',async ev=>{ev.preventDefault();const e=cur(),v=rev;if(!e||!v||$('r-go').disabled)return;$('r-go').disabled=true;
