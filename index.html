@@ -85,7 +85,7 @@ summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:fl
 #side ul{list-style:none;padding:0;margin:0 0 12px}#side li{border-top:1px solid var(--rule);padding:4px 0;display:flex;gap:8px;align-items:center}
 #side li button{flex:1;text-align:left;border:0;background:none;padding:4px 0;line-height:1.3}#side li button.un{flex:none;font-size:14px;color:var(--now)}
 #side li small{display:block;font-weight:400;color:var(--soft);font-size:14px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.seg button{padding:0 4px;font-size:15px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.seg button{padding:0 4px;font-size:15px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg.br{grid-template-columns:repeat(4,minmax(0,1fr))}.nb.leaf.imp{box-shadow:0 0 0 2px var(--c),0 0 0 6px #e8b923,0 0 18px 9px #e8b92380!important}
 #side form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
 .bad{color:var(--now)!important}
 #toast{width:max-content;max-width:calc(100% - 24px)}#toast button{flex:none}
@@ -152,7 +152,7 @@ const laneV=()=>document.querySelector('[name=lane]:checked').value;
 
 // Everything, whichever day it was added. Storage stays one document per day added (e items, l links), merged in by id.
 function items(v=view){
-  return Object.keys(raw).sort().flatMap(d=>Object.entries(raw[d]?.e||{}).filter(([,e])=>e&&!e.x&&(e.ar||e.st==='done'?'archive':e.pd?'pending':'map')===v).map(([id,e])=>({id,day:d,s:String(e.s??''),n:String(e.n??''),k:area(e.k).id,src:APPS[e.src]?e.src:'',u:String(e.u??''),st:STATE[e.st]?e.st:'think',w:SIZE[e.w]?+e.w:2,pd:!!e.pd,rv:!!e.rv,px:frac(e.px),py:frac(e.py)})));
+  return Object.keys(raw).sort().flatMap(d=>Object.entries(raw[d]?.e||{}).filter(([,e])=>e&&!e.x&&(e.ar||e.st==='done'?'archive':e.pd?'pending':'map')===v).map(([id,e])=>({id,day:d,s:String(e.s??''),n:String(e.n??''),k:area(e.k).id,src:APPS[e.src]?e.src:'',u:String(e.u??''),st:STATE[e.st]?e.st:'think',w:SIZE[e.w]?+e.w:2,pd:!!e.pd,rv:!!e.rv,imp:!!e.imp,px:frac(e.px),py:frac(e.py)})));
 }
 function put(d,patch,f='e'){
   if(sample){const o=(raw[d]??={}),g=(o[f]??={});for(const i in patch)g[i]=patch[i]&&{...g[i],...patch[i]};draw();return Promise.resolve()}
@@ -267,6 +267,8 @@ function fold(){
 }
 function mark(){
   fold();
+  const gold=new Set(items(view==='archive'?'archive':'map').filter(x=>x.imp).map(x=>x.id));
+  nodes.forEach(n=>n.el.classList.toggle('imp',gold.has(n.id)));
   const near=new Set([sel]);if(sel)links.forEach(l=>{if(l.a===sel)near.add(l.b);if(l.b===sel)near.add(l.a)});
   const lit=e=>sel?near.has(e.id):hit(e),off=new Set();
   nodes.forEach(n=>{if(!n.leaf)return;const d=!lit(n.leaf);if(d)off.add(n.id);n.el.classList.toggle('sel',n.id===sel);n.el.classList.toggle('dim',d)});
@@ -298,7 +300,8 @@ function side(){
     o=`<h3>${esc(e.s)}</h3><p class="soft">${area(e.k).name}${e.src?', from '+APPS[e.src]:''}</p>
     ${e.src||view==='archive'?'':`<h4>Where it stands</h4>${seg('st',{deal:'Dealing',think:'Thinking',wait:'Waiting'})}<h4>Room it takes up</h4>${seg('w',SIZE)}`}
     <h4>Notes</h4>${e.n?`<p>${esc(e.n)}</p>`:''}<form id="tf"><input id="th" maxlength="500" placeholder="Add a thought" aria-label="Add a thought"><button>Add</button></form>
-    <h4>Sits under</h4><select id="su" aria-label="Sits under"><option value="">${area(e.k).name} branch</option>${es.filter(x=>x.id!==sel&&!under(sel,es).some(y=>y.id===x.id)).map(x=>`<option value="${esc(x.id)}"${x.id===e.u?' selected':''}>${esc(x.s)}</option>`).join('')}</select>
+    <h4>Branch</h4><div class="seg br">${AREAS.map(a=>`<button data-move="${a.id}" aria-pressed="${e.k===a.id}">${a.name}</button>`).join('')}</div>
+    <h4>Sits under</h4><select id="su" aria-label="Sits under"><option value="">${area(e.k).name} branch</option>${es.filter(x=>x.k===e.k&&x.id!==sel&&!under(sel,es).some(y=>y.id===x.id)).map(x=>`<option value="${esc(x.id)}"${x.id===e.u?' selected':''}>${esc(x.s)}</option>`).join('')}</select>
     <h4>Connected to</h4><ul>${ls.map(l=>{const b=es.find(x=>x.id===(l.a===sel?l.b:l.a));return `<li><button data-pick="${esc(b.id)}">${esc(b.s)}<small>${esc(l.why)}</small></button>${l.type==='mine'?`<button class="un" data-un="${esc(l.id)}">Unlink</button>`:''}</li>`}).join('')||'<li class="soft">Nothing yet</li>'}</ul>
     <select id="lk" aria-label="Link to another bubble"><option value="">Link to…</option>${es.filter(x=>x.id!==sel&&!ls.some(l=>l.type==='mine'&&(l.a===x.id||l.b===x.id))).map(x=>`<option value="${esc(x.id)}">${esc(x.s)}</option>`).join('')}</select>
     <div class="acts" style="margin-top:14px">${acts()}${ask?'':'<button id="ed">Edit</button><button id="shut">Close</button>'}</div>${ask?'<p>Deleting can’t be undone.</p>':''}`}
@@ -313,7 +316,7 @@ async function join(a,b){const [x,y]=[a,b].sort();try{await put(today(),{['l_'+x
 function under(id,es,seen=new Set([id])){return es.filter(x=>x.u===id&&!seen.has(x.id)&&seen.add(x.id)).flatMap(x=>[x,...under(x.id,es,seen)])}
 function fillUnder(self,value){
   const es=items(view==='archive'?'archive':'map'),no=new Set(self?[self,...under(self,es).map(x=>x.id)]:[]);
-  $('u').innerHTML='<option value="">The branch itself</option>'+es.filter(x=>!no.has(x.id)).map(x=>`<option value="${esc(x.id)}">${esc(x.s)}</option>`).join('');
+  $('u').innerHTML='<option value="">The branch itself</option>'+es.filter(x=>x.k===laneV()&&!no.has(x.id)).map(x=>`<option value="${esc(x.id)}">${esc(x.s)}</option>`).join('');
   $('u').value=value;if($('u').selectedIndex<0)$('u').value='';
 }
 // Put a bubble (and what is under it) under another, or back on a branch.
@@ -369,7 +372,8 @@ $('form').addEventListener('submit',async ev=>{
 });
 $('undo').addEventListener('click',()=>{$('toast').hidden=true;gone?.().catch(fail)});
 $('cancel').addEventListener('click',()=>{reset();say('')});
-$('lanes').addEventListener('change',()=>{picked=true;$('u').value=''});
+$('lanes').addEventListener('change',()=>{picked=true;fillUnder(edit?.id,'')});
+$('what').addEventListener('input',()=>fillUnder(edit?.id,$('u').value));
 $('more').addEventListener('toggle',()=>{if(!edit)fillUnder(null,$('u').value)});
 $('what').addEventListener('input',()=>{if(!picked)$('l-'+(guess($('what').value)||'other')).checked=true});
 $('q').addEventListener('input',()=>{sel=null;draw()});
@@ -390,6 +394,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(b.id==='shut')pick(null);
   else if(!e)return;
   else if(b.id==='ed')open(e);
+  else if(d.move){const it=items().find(x=>x.id===sel);if(it&&(it.k!==d.move||it.u)){const id=it.id,u=it.u,k=it.k;reveal(d.move);
+    nest(id,'',d.move).then(()=>toast('Moved to '+area(d.move).name,()=>nest(id,u,k)))}}
   else if(d.set)change(e,{[d.set]:d.set==='w'?+d.v:d.v});
   else if(d.un){const l=links.find(l=>l.id===d.un);if(l)put(l.day,{[l.id]:{a:l.a,b:l.b,x:true}},'l').catch(fail)}
   else if(d.act==='ask'||d.act==='keep'){ask=d.act==='ask';draw()}
@@ -441,7 +447,15 @@ function drop(cancel){if(!drag)return;const d=drag,n=d.n;drag=null;n.el.style.zI
 $('nbs').addEventListener('pointerup',()=>drop());$('nbs').addEventListener('pointercancel',()=>drop(true));
 $('mm').addEventListener('click',ev=>{if(skip||ev.target.closest('#void,#pop,#zoom'))return;if(ev.target.closest('#mid')){depth=(depth+1)%3;flip.clear();if(!depth){k=1;cam()}pick(null);return}
   const hub=ev.target.closest('.area');if(hub){const i=hub.dataset.h;flip.has(i)?flip.delete(i):flip.add(i);pick(null);return}
-  const el=ev.target.closest('.leaf');if(el)pick(el.dataset.n===sel?null:el.dataset.n);else if(sel)pick(null)});
+  const el=ev.target.closest('.leaf');if(el)tap(el.dataset.n,ev.detail);else if(sel)pick(null)});
+// One tap opens a bubble; a double tap marks it important, or takes the mark off.
+let last=null,wait;
+function tap(id,clicks){
+  const open1=()=>{last=null;pick(id===sel?null:id)};
+  if(last===id){clearTimeout(wait);last=null;const e=items(view==='archive'?'archive':'map').find(x=>x.id===id);if(e)change(e,{imp:!e.imp});return}
+  clearTimeout(wait);if(!clicks){open1();return}
+  last=id;wait=setTimeout(open1,300);
+}
 const ro=new ResizeObserver(()=>drawMap());ro.observe($('mm'));
 
 // ---- Start ----
@@ -454,7 +468,27 @@ function start(s){
 function connect(){
   try{real=JSON.parse(localStorage.getItem(KEY))||{}}catch(x){say('Your saved map can’t be read, so nothing will be saved over it.');return}
   raw=real;ready=true;$('save').disabled=false;say('Saved on this device only.');navigator.storage?.persist?.();
-  draw();backups();
+  draw();backups();inbox();
+}
+// ---- Inbox: a private Google Sheet link. New rows land in Pending.
+const LINK='lifemap-inbox';let busy=false;
+async function pull(tell){
+  const url=localStorage.getItem(LINK);if(!url||!ready||sample||busy)return;busy=true;
+  try{const list=await (await fetch(url,{cache:'no-store'})).json();if(!Array.isArray(list))throw 0;
+    const add={};for(const x of list){const id='g'+String(x.id).replace(/[^a-z0-9]/gi,''),s=String(x.text||'').trim();
+      if(s&&!Object.values(real).some(o=>o?.e&&id in o.e))add[id]={s:s.slice(0,120),n:s.length>120?s:'',k:'other',st:'think',w:2,src:'',pd:true,x:false}}
+    const n=Object.keys(add).length;if(n&&!sample)await put(today(),add);
+    if(n||tell)say(n?n+' new in Pending.':'Inbox connected. Nothing new.');
+  }catch(x){say('Couldn’t reach your inbox. Check the link.')}
+  busy=false;
+}
+function inbox(){
+  const b=document.createElement('button');b.type='button';b.textContent='Connect inbox';
+  b.onclick=()=>{const u=prompt('Paste your inbox link',localStorage.getItem(LINK)||'');if(u===null)return;
+    if(u&&!u.startsWith('https://script.google.com/')){say('That isn’t a Google script link.');return}
+    localStorage.setItem(LINK,u.trim());pull(true)};
+  const bar=document.createElement('div');bar.style.cssText='display:flex;justify-content:center;padding:0 16px 16px';bar.append(b);document.body.append(bar);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});pull();
 }
 function backups(){
   const bar=document.createElement('div');bar.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:16px';
